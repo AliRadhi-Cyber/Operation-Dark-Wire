@@ -1,0 +1,136 @@
+# OPERATION DARK WIRE
+## SOC INCIDENT REPORT
+
+**Incident ID:** DW-001  
+**Date:** December 2, 2026  
+**Environment:** Simulated SOC Lab  
+**SIEM:** Splunk Enterprise  
+**Incident Type:** Brute-Force Attempt  
+**Severity:** High (Configured Alert Severity)  
+**MITRE ATT&CK:** T1110 – Brute Force  
+**Source IP:** 192.168.1.55  
+**Destination IP:** 192.168.1.80  
+**Targeted Account:** admin  
+**Detection Status:** Confirmed  
+**Account Compromise:** Not established
+
+
+**EXECUTIVE SUMMARY**
+
+On December 2, 2026, Splunk Enterprise detected simulated brute-force authentication activity originating from IP address 192.168.1.55 and targeting the administrator account on 192.168.1.80.
+
+A custom detection rule successfully triggered a High-severity alert at 14:35:01 EST after identifying five failed authentication attempts within a 15-minute monitoring window.
+
+Historical dashboard analysis identified 15 failed authentication events from the same source IP. Successful account compromise was not established. Further investigation and appropriate defensive measures are recommended.
+
+
+**TECHNICAL FINDINGS**
+
+- SIEM Platform: Splunk Enterprise
+- Index: network
+- Source Type: darkwire_auth_v2
+- Source IP: 192.168.1.55
+- Destination IP: 192.168.1.80
+- Targeted Account: admin
+- Total Historical Failed Logins: 15
+- Detection Threshold: 5 failed login attempts
+- Detection Window: 15 minutes
+- Scheduled Search Frequency: Every 5 minutes
+- Triggered Alerts Observed: 1
+- Alert Validation: Passed
+
+**Detection SPL Query:**
+
+index=network sourcetype=darkwire_auth_v2 action=failed
+| stats count by src_ip
+| where count>=5
+
+**Investigation Findings:**
+
+The investigation identified repeated simulated authentication failures originating from a single source IP. The automated detection rule successfully generated a security alert. Successful account compromise was not established.
+
+
+
+**INDICATORS OF COMPROMISE (IOCs) AND SUSPICIOUS ACTIVITY**
+
+- Suspicious Source IP: 192.168.1.55
+- Targeted Destination IP: 192.168.1.80
+- Targeted Account: admin
+- Authentication Status: Failed
+- Historical Failed Attempts: 15
+- Attack Classification: Brute Force
+- MITRE ATT&CK Technique: T1110
+
+**Behavioral Indicators:**
+
+- Repeated failed authentication attempts.
+- Multiple authentication failures originating from a single source IP.
+- Repeated targeting of an administrator account.
+- Authentication activity exceeding the configured detection threshold.
+
+These indicators demonstrate simulated brute-force activity. Successful account compromise has not been confirmed.
+
+
+
+
+**ATTACK TIMELINE**
+
+Date: December 2, 2026  
+Time Zone: Eastern Standard Time (EST)
+
+- 13:41:18 — First batch of five simulated failed authentication events.
+- 14:06:23 — Second batch of five simulated failed authentication events.
+- 14:24:04 — Third batch of five simulated failed authentication events.
+- 14:35:01 — Automated High-severity brute-force alert triggered successfully.
+- Following detection — SOC dashboard analysis identified 15 historical failed authentication events from source IP 192.168.1.55 targeting the admin account.
+
+**Investigation Outcome:**
+
+The automated Splunk detection rule successfully identified simulated brute-force activity. No successful account compromise was established.
+
+The timeline is based on simulated event timestamps and the observed alert trigger time.
+
+
+
+
+**REMEDIATION AND SECURITY RECOMMENDATIONS**
+
+1. Investigate the suspicious source IP address 192.168.1.55.
+2. Review successful authentication events associated with the targeted administrator account.
+3. Temporarily block the suspicious source IP if malicious activity is confirmed and authorized.
+4. Implement multi-factor authentication (MFA) for privileged accounts.
+5. Configure appropriate account lockout policies.
+6. Enforce strong password requirements.
+7. Continue monitoring authentication activity through Splunk.
+8. Review and refine brute-force detection thresholds to minimize false positives.
+9. Preserve security logs and incident evidence for further investigation.
+
+**Remediation Status:**
+
+These actions are recommended defensive measures. No production systems were affected or modified because this investigation was conducted in a simulated SOC lab.
+
+
+
+**CONCLUSION**
+
+Operation Dark Wire successfully demonstrated the implementation of a simulated Security Operations Center using Splunk Enterprise.
+
+The investigation identified 15 historical failed authentication attempts originating from IP address 192.168.1.55 and targeting the administrator account on 192.168.1.80.
+
+A custom automated detection rule successfully triggered a High-severity alert when the configured brute-force threshold was met.
+
+A four-panel SOC monitoring dashboard was developed to visualize authentication failures, suspicious source IP addresses and targeted user accounts.
+
+This project demonstrated practical skills in SIEM administration, log ingestion, SPL development, threat detection, automated alerting, security monitoring and incident reporting.
+
+The simulated brute-force activity was successfully detected. Account compromise was not established, and no production systems were affected.
+
+**Final Investigation Status:** Completed  
+**Detection Validation:** Passed  
+**Classification:** MITRE ATT&CK T1110 – Brute Force
+
+
+
+
+
+

@@ -1,0 +1,32 @@
+# OPERATION DARK WIRE — DETECTION RULE
+
+Rule Name: Dark Wire - Brute Force Detection
+
+Platform: Splunk Enterprise
+
+MITRE ATT&CK: T1110 – Brute Force
+
+Severity: High
+
+**SPL Detection Query:**
+
+index=network sourcetype=darkwire_auth_v2 action=failed
+| stats count by src_ip
+| where count>=5
+
+**Alert Configuration:**
+
+- Detection Threshold: 5 or more failed attempts per source IP
+- Monitoring Window: 15 minutes
+- Search Frequency: Every 5 minutes
+- Cron Schedule: */5 * * * *
+- Trigger Condition: Number of results greater than 0
+
+**Validation Results:**
+
+- Suspicious Source IP: 192.168.1.55
+- Failed Attempts Detected: 5
+- Triggered Alerts Observed: 1
+- Trigger Time: December 2, 2026, 14:35:01 EST
+- Test Environment: Simulated SOC Lab
+- Validation Status: PASSED
